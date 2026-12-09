@@ -14,7 +14,9 @@ LINE = (
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    assert 1 <= len(LINE) <= 140 and LINE.strip()
+    # Same gate as the sealed scorer: 1-140 characters, not only white space.
+    if not (1 <= len(LINE) <= 140 and LINE.strip()):
+        raise SystemExit("entry fails the 1-140 character gate")
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
 
